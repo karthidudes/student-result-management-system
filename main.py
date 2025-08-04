@@ -1,7 +1,6 @@
 import sqlite3
 from tkinter import *
 
-# Step 3: Create/connect to the database
 def connect_db():
     conn = sqlite3.connect("student.db")
     cursor = conn.cursor()
@@ -16,7 +15,6 @@ def connect_db():
     conn.commit()
     conn.close()
 
-# Call the function once at the beginning
 connect_db()
 
 def add_student():
@@ -37,7 +35,6 @@ def add_student():
         conn.close()
         print("Student added successfully!")
 
-        # Clear input fields
         name_var.set("")
         roll_var.set("")
         marks_var.set("")
@@ -49,7 +46,6 @@ def view_students():
     view_win.title("Student Records")
     view_win.geometry("400x300")
 
-    # Heading labels
     Label(view_win, text="Name", width=10, borderwidth=2, relief="ridge").grid(row=0, column=0)
     Label(view_win, text="Roll No", width=10, borderwidth=2, relief="ridge").grid(row=0, column=1)
     Label(view_win, text="Marks", width=10, borderwidth=2, relief="ridge").grid(row=0, column=2)
@@ -83,7 +79,6 @@ def update_student():
         conn.commit()
         conn.close()
 
-        # Clear input fields
         roll_var.set("")
         marks_var.set("")
     except Exception as e:
@@ -113,7 +108,6 @@ def delete_student():
         print("Error:", e)
         
 
-# Step 4: GUI Design
 root = Tk()
 root.title("Student Result Management System")
 root.geometry("500x400")
